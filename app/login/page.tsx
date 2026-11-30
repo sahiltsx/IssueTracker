@@ -9,24 +9,25 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { Layers3 } from "lucide-react";
 
 function AuthBackground() {
-    return (
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-zinc-950">
-            {/* Single soft glow, centered above the card */}
-            <div className="absolute left-1/2 top-[-120px] h-72 w-[360px] -translate-x-1/2 rounded-full bg-blue-600/15 blur-[110px] sm:h-96 sm:w-[560px] sm:blur-[130px]" />
+  const fadeMask =
+    "radial-gradient(ellipse at center, black 30%, transparent 100%)";
 
-            {/* Vignette keeps the edges quiet */}
-            <div
-                className="absolute inset-0"
-                style={{
-                    backgroundImage:
-                        "radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.55) 100%)",
-                }}
-            />
-        </div>
-    );
+  return (
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-black">
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, rgba(255,255,255,0.16) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
+          maskImage: fadeMask,
+          WebkitMaskImage: fadeMask,
+        }}
+      />
+    </div>
+  );
 }
 
 export default function Login() {
