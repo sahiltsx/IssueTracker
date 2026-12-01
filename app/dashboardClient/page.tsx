@@ -13,6 +13,9 @@ import { Issue } from "../types/issue";
 import Link from "next/link";
 import IssueDetail from "@/components/IssueDetail";
 import IssueCard from "@/components/IssueCard";
+import BoardLoading from "@/components/BoardLoading";
+import { Skeleton } from "@/components/ui/skeleton";
+
 
 const COLUMNS = [
   { id: "TODO", label: "To Do" },
@@ -34,7 +37,7 @@ const getInitials = (name?: string | null, email?: string | null) => {
 };
 
 export default function DashboardClient({ initialIssues }: { initialIssues: Issue[] }) {
-  const { user: sessionUser } = useSession();
+  const { user: sessionUser, loading:sessionLoading } = useSession();
   const [issues, setIssues] = useState<Issue[]>(initialIssues || []);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isEditingProfile, setIsEditingProfile] = useState(false);
@@ -53,6 +56,20 @@ export default function DashboardClient({ initialIssues }: { initialIssues: Issu
   const [ossLanguage, setOssLanguage] = useState("typescript");
   const [ossLoading, setOssLoading] = useState(false);
   const [dragOverColumn, setDragOverColumn] = useState<string | null>(null);
+
+  if (sessionLoading) {
+    return (
+      <div className="min-h-screen bg-zinc-950 px-4 py-4 text-zinc-100 sm:px-6 sm:py-6">
+        <div className="mx-auto w-full max-w-6xl">
+          <div className="flex items-center justify-between gap-3 border-b border-zinc-800 pb-5">
+            <Skeleton className="h-8 w-48 bg-zinc-800" />
+            <Skeleton className="h-9 w-24 bg-zinc-800" />
+          </div>
+          <BoardLoading />
+        </div>
+      </div>
+    );
+  }
 
   const filteredIssues = issues.filter(
     (issue) =>
@@ -176,9 +193,9 @@ export default function DashboardClient({ initialIssues }: { initialIssues: Issu
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 px-4 py-4 sm:px-6 sm:py-6">
-        <div>
-        <header className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-zinc-800">          <div className="flex items-center gap-2">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 px-2 py-2 sm:px-5 sm:py-5">
+        <div className="mx-auto w-full max-w-4xl">
+        <header className="flex items-center justify-between gap-3 pb-6 border-b border-zinc-800">          <div className="flex items-center gap-2">
             <h2 className="text-3xl font-semibold text-neutral-300 tracking-tight">
               Issue<span className="text-blue-500">Tracker</span>
             </h2>
