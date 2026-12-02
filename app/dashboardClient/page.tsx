@@ -61,7 +61,7 @@ export default function DashboardClient({ initialIssues }: { initialIssues: Issu
     return (
       <div className="min-h-screen bg-zinc-950 px-4 py-4 text-zinc-100 sm:px-6 sm:py-6">
         <div className="mx-auto w-full max-w-6xl">
-          <div className="flex items-center justify-between gap-3 border-b border-zinc-800 pb-5">
+          <div className="flex items-center justify-between gap-3 border-b border-zinc-900 pb-5">
             <Skeleton className="h-8 w-48 bg-zinc-800" />
             <Skeleton className="h-9 w-24 bg-zinc-800" />
           </div>
@@ -195,7 +195,7 @@ export default function DashboardClient({ initialIssues }: { initialIssues: Issu
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100 px-2 py-2 sm:px-5 sm:py-5">
         <div className="mx-auto w-full max-w-4xl">
-        <header className="flex items-center justify-between gap-3 pb-6 border-b border-zinc-800">          <div className="flex items-center gap-2">
+        <header className="flex items-center justify-between gap-3 pb-4 border-b border-zinc-900">          <div className="flex items-center gap-2">
             <h2 className="text-3xl font-semibold text-neutral-300 tracking-tight">
               Issue<span className="text-blue-500">Tracker</span>
             </h2>
